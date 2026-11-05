@@ -7,7 +7,7 @@ Pair programming has a great many benefits to both the quality of engineering an
 * **Faster feedback loop** - We all agree that Pull Requests are a must to both ensure both code quality and security. Having multiple engineers working on a feature expedites this whole process, and allows each piece of code to be reviewed as it's being written.
 * **Knowledge-sharing** - Not all engineers are at the same level, and even those that are haven't worked on the same features. Pairing is an easy way to share knowledge by doing.
 * **2 brains are better than 1** - Having another person working on a problem with you can help both engineers find new ways of working. Whether it's sharing Git shortcuts you haven't come across before, or whole new ways of breaking down software problems.
-* **Thinking about the bigger picture** - Taking turns being driver and navigator allows the navigator to sit back and think about the biggger picture, whilst the driver is focussing on writing the code
+* **Thinking about the bigger picture** - Taking turns being driver and navigator allows the navigator to sit back and think about the bigger picture, whilst the driver is focussing on writing the code
 * **Focussed teams, not focussed individuals** - Working on features in pairs means that the WIP limits are lower, team members are less siloed, and goals are achieved as a team instead of as an individual.
 
 ### What pair programming isn't...
@@ -40,7 +40,7 @@ Given two engineers (A & B) the sequence of writing code is:
 
 **Strong-style**
 
-Strong-style pairing is best suited for a more experienced engineering assisting an less experienced engineer. The overall rule for this style of pairing is:
+Strong-style pairing is best suited for a more experienced engineer assisting a less experienced engineer. The overall rule for this style of pairing is:
 
 > “For an idea to go from your head into the computer it MUST go through someone else's hands”.
 

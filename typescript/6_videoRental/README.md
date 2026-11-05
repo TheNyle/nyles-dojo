@@ -13,6 +13,23 @@ Key principles:
 * **Encapsulation:** Domain objects protect their own invariants. You can't create an invalid rental or a negative price.
 * **Value objects:** Small, immutable concepts like `Money`, `DateRange`, or `MovieType` that carry meaning beyond raw primitives.
 
+### If you've mostly written functions so far
+
+That was the right call: Katas 1, 2, 4 and 5 are all problems shaped like a function. This kata isn't. A rental store has state that lives across many calls (what's in stock, who has what, when it's due) and rules that must hold no matter which order things happen in. That's the situation classes exist for, and DDD as taught here is object-oriented. Kata 7 hands you a class; Kata 8 asks for a rich domain model. This is the kata where you switch.
+
+The translation is mechanical once you see it:
+
+| You've been writing | Write instead |
+|---|---|
+| A validation function called before using some data | A constructor that refuses to build an invalid object (`new Money(-5)` throws) |
+| Plain data plus helper functions that take it as the first argument | A class whose methods are those helpers (`rental.isOverdue(today)` rather than `isOverdue(rental, today)`) |
+| A module with an array nobody is supposed to touch | A class with a `private` field and methods that are the only way to change it |
+| A type alias for a shape | A value object: immutable, compared by value, with behaviour (`price.times(3)`, `dateRange.contains(day)`) |
+
+The point isn't syntax. It's that the object becomes responsible for its own correctness, so the rest of the code can assume every `Rental` it meets is a valid one. See [Encapsulation and invariants](../../docs/TDD.md#encapsulation-and-invariants).
+
+If you did the Bowling stretch, you've already done this once.
+
 ### Approach
 
 Use whichever TDD style you're comfortable with (inside-out or outside-in — you've practiced both now). The focus here is on **modelling the domain well**, not on a specific testing technique.
@@ -73,13 +90,19 @@ So that inventory is updated and late fees are calculated
 
 **Movie Types and Pricing**
 
-| Type | Daily Rate | Rental Period |
-|------|-----------|---------------|
+The customer chooses how many days they want the movie for when they rent it. The due date is the rental date plus that many days.
+
+| Type | Daily Rate | Minimum Charge |
+|------|-----------|----------------|
 | New Release | £3.00/day | 1 day |
 | Regular | £2.00/day | 3 days |
 | Children's | £1.50/day | 5 days |
 
+Price is `daily rate × days rented`, but never less than the minimum charge for that type. A Regular movie rented for 1 day costs £6.00 (the 3-day minimum); rented for 5 days it costs £10.00. A New Release has no effective minimum.
+
 **Late Fees**
+
+Charged per day from the day after the due date until the movie is returned.
 
 | Type | Late Fee |
 |------|----------|
@@ -92,6 +115,7 @@ So that inventory is updated and late fees are calculated
 * A transaction either fully succeeds or fully fails — no partial rentals
 * Late fees are calculated from the day after the due date
 * A customer must exist to process a rental
+* Dates come from outside the domain. Pass the rental date and return date in; never call `new Date()` inside your domain objects, or your late-fee tests will depend on when you run them.
 
 ### Domain Concepts
 
@@ -109,7 +133,7 @@ These are suggestions, not prescriptions. Let your tests drive the design.
 <details>
 <summary>Where do I start?</summary>
 
-Start with the simplest user story (KATA-001) and the simplest business rule within it. What's the first test? Perhaps: "renting a regular movie for 1 day costs £2.00."
+Start with the simplest user story (KATA-001) and the simplest business rule within it. What's the first test? Perhaps: "renting a New Release for 1 day costs £3.00." Then "renting a Regular movie for 1 day costs £6.00" will force the minimum-charge rule out of you.
 </details>
 
 <details>

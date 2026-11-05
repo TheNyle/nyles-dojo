@@ -41,7 +41,21 @@ Think about the relationship between directions. What data structure lets you mo
 </details>
 
 <details>
+<summary>The examples table has a lot of rows</summary>
+
+Once you have two or three passing tests that only differ in their data, collapse them into a table with `test.each`. Each row still shows up as its own line in the test output. See [Writing good tests](../../docs/TDD.md#writing-good-tests). Don't start there, though: the first few tests should be plain so you can see what you're generalising.
+</details>
+
+<details>
 <summary>How do I handle movement?</summary>
 
 Movement depends on direction. A rover facing north moves differently to one facing east. Consider how you map a direction to a change in coordinates.
+</details>
+
+<details>
+<summary>Should Rover be a class?</summary>
+
+Look at the examples table: start position and instructions in, end position out. Same input, same output, nothing remembered between calls. That's a pure function, and a function is the right tool. A class here would be wrapping that doesn't buy anything.
+
+Notice this, because the course will ask you to make the opposite call later. The question to carry forward is: *is there state that has to survive between calls and stay consistent?* No state, no object. Bowling has an optional stretch where the answer flips.
 </details>

@@ -18,11 +18,11 @@ The full domain requirements (entities, booking rules, cancellation, waitlist) a
 
 This kata is deliberately open. Use the techniques from the earlier katas rather than following a prescriptive script.
 
-1. **Model the domain (DDD — Kata 5).** What are the nouns? `Flight`, `Spacecraft`, `Passenger`, `Booking`, `Waitlist`. What business rules belong on each? A `Flight` knows whether it has seats; a `Spacecraft` knows its weight and premium-seat limits. Use the language of the business.
+1. **Model the domain (DDD — Kata 6).** What are the nouns? `Flight`, `Spacecraft`, `Passenger`, `Booking`, `Waitlist`. What business rules belong on each? A `Flight` knows whether it has seats; a `Spacecraft` knows its weight and premium-seat limits. Use the language of the business.
 
 2. **Build test-first (TDD — Katas 1–3).** Start with the simplest rule (e.g. "a passenger below the minimum age is rejected") and grow outward one failing test at a time. Don't design the whole thing up front.
 
-3. **Work outside-in and mock the external services (Kata 4).** The booking system depends on three external services you don't control. Inject them and mock them in your tests — assert that they were *called correctly*, not just their return values.
+3. **Work outside-in and mock the external services (Katas 4–5).** The booking system depends on three external services you don't control. Inject them and mock them in your tests — assert that they were *called correctly*, not just their return values.
 
    ```typescript
    interface MedicalClearanceService {
@@ -43,7 +43,13 @@ This kata is deliberately open. Use the techniques from the earlier katas rather
 
    These interfaces are provided in [`task.ts`](./task.ts).
 
-4. **Integrate the pre-built fare calculator (legacy integration — Kata 6).** All pricing must go through [`fareCalculator.ts`](./fareCalculator.ts) — the same terse, finance-owned module from Kata 0. **You may not modify it.** Its interface won't match your domain model, so write an adapter that translates your clean `Passenger`/`Booking` objects into the shape the calculator expects, and translates its `{ f, t }` result back. Keep the ugliness contained behind that adapter.
+   **`charge` is both a command and a query.** It has a side effect (money moves) *and* returns a result you need (`success`, `transactionId`). That breaks [Command-Query Separation](../../docs/TDD.md#command-query-separation), and you can't fix it: it's someone else's API, and real payment gateways look like this. So the "stub queries, mock commands" rule from Kata 5 doesn't split cleanly here. Do both: give it a return value with `mockReturnValue` so your service can proceed, *and* assert it was called with the right passenger and amount. Just don't also assert on `checkClearance`; that one is a plain query.
+
+   The lesson is where to put the mess. Keep your own `Booking`, `Flight` and `Waitlist` CQS-compliant, and let the one piece of code that calls `charge` be the place that handles a result-returning side effect. The same goes for the fare calculator adapter: boundaries are where the rules bend, so keep them thin.
+
+   **Validate everything before you charge anyone.** "No partial bookings" plus a per-passenger `charge` raises the question of what happens if passenger 3 of 4 fails after 1 and 2 have been charged. For this kata, avoid the problem: run every rule for every passenger first, and only start charging once the whole group has passed. If a `charge` itself fails part-way through, refund the ones already charged and reject the booking. Write a test for that path; it's the one most people forget.
+
+4. **Integrate the pre-built fare calculator (legacy integration — Kata 7).** All pricing must go through [`fareCalculator.ts`](./fareCalculator.ts) — the same terse, finance-owned module from Kata 0. **You may not modify it.** Its interface won't match your domain model, so write an adapter that translates your clean `Passenger`/`Booking` objects into the shape the calculator expects, and translates its `{ f, t }` result back. Keep the ugliness contained behind that adapter.
 
    > Reminder: the calculator floors the discount at 10% for eligible groups of 4+, applies a flat 25% premium surcharge to anyone flagged for upgrade, and knows **nothing** about seat limits. Enforcing the premium-seat cap is your system's job. See the [Kata 0 pricing section](../0_spaceBooking/README.md#2-pricing) for the full contract.
 
@@ -71,7 +77,7 @@ Write one adapter (e.g. a `PricingService` or `FareAdapter`) that is the *only* 
 <details>
 <summary>How do I test the "charge, confirm, notify" sequence?</summary>
 
-Inject mocks for the payment gateway and notification service. Assert the booking calls `charge` before `sendBookingConfirmation`, and that it doesn't confirm if the charge fails. This is the outside-in mocking discipline from Kata 4.
+Inject mocks for the payment gateway and notification service. Assert the booking calls `charge` before `sendBookingConfirmation`, and that it doesn't confirm if the charge fails. This is the outside-in mocking discipline from Kata 5. Stub the queries, assert on the commands.
 </details>
 
 <details>

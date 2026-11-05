@@ -18,7 +18,7 @@ For this kata, you should also make use of the ping-pong method of pairing. Give
 * A writes a new failing test
 * and so on...
 
-Focus on writing a test that coveres the simplest case possible, and then the smallest amount of code to make the test pass.
+Focus on writing a test that covers the simplest case possible, and then the smallest amount of code to make the test pass. Name each test for the behaviour it checks ("returns 0 for an empty string"), not the function it calls. See [Writing good tests](../../docs/TDD.md#writing-good-tests) and [The simplest thing](../../docs/TDD.md#the-simplest-thing-and-when-to-stop-doing-it).
 
 ## Kata
 
@@ -34,7 +34,7 @@ The function should be able to handle any number of comma-separated numbers.
 
 The function should handle newlines (`\n`) as a delimiter (`1\n2,3` → `6`).
 
-The function should support custom delimiters (`1;2` → `3`).
+The function should support custom delimiters. The convention used by the finished version shipped in Kata 4 is a `//[delimiter]\n` prefix (`//;\n1;2` → `3`), but you're free to agree a different one with your pair.
 
 ## Hints
 

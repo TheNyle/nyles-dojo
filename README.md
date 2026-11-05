@@ -38,10 +38,16 @@ npm run test:watch # run tests in watch mode (re-runs on file changes)
 
 Work through the katas in order — they're designed to build on each other. Each kata has its own `README.md` with detailed instructions. You'll find:
 
-- `task.ts` — an empty file where you'll write your implementation
+- `task.ts` — where you'll write your implementation. Empty in the early katas; later ones ship interfaces or code you must work with.
 - `task.test.ts` — a template test file to get you started
 
 Open the kata's README, read the requirements, then write your first failing test.
+
+### A note on style
+
+You'll notice the katas don't all want the same shape of code, and that's deliberate. String Calculator, Mars Rover, the Logger and the Notification Service are problems shaped like functions: input in, result out, nothing remembered. Write them as functions. Video Rental and the capstone have state that must stay consistent across many calls, and rules that objects have to enforce on themselves. Write those as classes. Bowling sits in between and has an optional stretch that turns one into the other.
+
+The skill the course is after is choosing deliberately. The question each time is: *is there state that has to survive between calls and stay valid?* If not, a class is ceremony. If so, a function with a shared variable is a bug waiting to happen.
 
 ## Katas
 
@@ -77,15 +83,23 @@ Implement the control software for a rover deployed to Mars. The rover receives 
 
 Create a piece of software that tracks the score of a game of 10-pin bowling.
 
-### 4. Notification Service
+### 4. String Calculator — Logger
 
-**Focus:** Outside-in TDD, mocking & strong-style pairing
+**Focus:** Dependency injection, test doubles & ping-pong pairing
 
 **Task:**
 
-Build a notification service that coordinates multiple external dependencies to send order confirmations to customers via their preferred channel.
+Extend a finished String Calculator so that it logs every result and raises an alert if logging fails. The implementation is trivial; the lesson is how to test a side effect by injecting a dependency and asserting on a test double.
 
-### 5. Video Rental
+### 5. Notification Service
+
+**Focus:** Outside-in TDD, test doubles, async & ping-pong pairing
+
+**Task:**
+
+Build a notification service that coordinates four external systems (one of them async) to send order confirmations to customers via their preferred channel. Stub the queries, mock the command, and let the outside-in tests drive the orchestration.
+
+### 6. Video Rental
 
 **Focus:** Domain-Driven Design & TDD
 
@@ -93,15 +107,15 @@ Build a notification service that coordinates multiple external dependencies to 
 
 Build a system for a video rental store. Model the domain — movies, customers, rentals, pricing rules, and late fees — using the language of the business.
 
-### 6. Refactoring Legacy Code
+### 7. Refactoring Legacy Code
 
-**Focus:** Using unit tests to document and understand legacy code
+**Focus:** Characterisation tests, refactoring, injecting time & strong-style pairing
 
 **Task:**
 
-Wrap the legacy code in unit tests until you're confident you understand what it does. Then, fix any bugs you may have found and refactor for readability and efficiency.
+Wrap the legacy code in characterisation tests until you're confident you understand what it does. Then refactor for readability (including pulling the hidden clock dependency out), and fix any bugs you found along the way.
 
-### 7. Space Flight Booking System (Revisited)
+### 8. Space Flight Booking System (Revisited)
 
 **Focus:** Applying everything — TDD, DDD, mocking, clean design, legacy integration
 

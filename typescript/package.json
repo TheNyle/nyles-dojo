@@ -13,11 +13,10 @@
 		"node": ">=18"
 	},
 	"devDependencies": {
-		"@babel/core": "^7.29.7",
-		"@babel/preset-env": "^7.29.7",
-		"@babel/preset-typescript": "^7.29.7",
 		"@types/jest": "^30.0.0",
 		"jest": "^30.4.2",
-		"typescript": "^7.0.2"
+		"jest-util": "^30.5.1",
+		"ts-jest": "^29.4.15",
+		"typescript": "^5.9.3"
 	}
 }
