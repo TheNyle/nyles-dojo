@@ -17,8 +17,11 @@ describe("bowling", () => {
     expect(bowling("9- 9- 9- 9- 9- 9- 9- 9- 9- 9-")).toBe(90);
   });
 
-  test("returns the total of a game that includes spares", () => {
+  test("returns the total of a game that starts with a spare", () => {
     expect(bowling("5/ -- -- -- -- -- -- -- -- --")).toBe(10);
-  }); 
-  
+  });
+
+  test("includes the bonus from a spare", () => {
+    expect(bowling("5/ 5- -- -- -- -- -- -- -- --")).toBe(20);
+  });
 });
