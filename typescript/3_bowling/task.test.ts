@@ -16,5 +16,9 @@ describe("bowling", () => {
   test("returns the total of a game when there is a combination of points and misses", () => {
     expect(bowling("9- 9- 9- 9- 9- 9- 9- 9- 9- 9-")).toBe(90);
   });
+
+  test("returns the total of a game that includes spares", () => {
+    expect(bowling("5/ -- -- -- -- -- -- -- -- --")).toBe(10);
+  }); 
   
 });

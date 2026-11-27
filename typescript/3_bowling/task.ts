@@ -9,6 +9,11 @@ export const bowling = (game: string): number => {
     if (scores[i] === '-') {
       continue;
     }
+    if (scores[i] === '/') {
+      const prev = i - 1;
+      totalScore += 10 - Number(scores[prev]);
+      continue;
+    }
     totalScore += Number(scores[i]);
   }
 
