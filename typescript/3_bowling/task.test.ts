@@ -24,4 +24,16 @@ describe("bowling", () => {
   test("includes the bonus from a spare", () => {
     expect(bowling("5/ 5- -- -- -- -- -- -- -- --")).toBe(20);
   });
+
+  test("returns the total of a game with every roll is a strike", () => {
+    expect(bowling("X -- -- -- -- -- -- -- -- --")).toBe(10);
+   });
+  
+  test("returns the total of a game with a strike followed by a score of 5", () => {
+    expect(bowling("X 5- -- -- -- -- -- -- -- --")).toBe(20);
+  });
+
+  test("returns the total of a game with a strike followed by a score of 5 then 4", () => {
+    expect(bowling("X 54 -- -- -- -- -- -- -- --")).toBe(28);
+  });
 });
